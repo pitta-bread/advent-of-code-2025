@@ -46,13 +46,12 @@ class SafeCracker:
             else:
                 self.zero_count += abs(wraps)
 
-        if self.part == 2 and self.zero_count < 100:
-            logging.info(
-                f"Dial moved {direction}{steps}, "
-                f"current location: {self.current_location}, "
-                f"zero count: {self.zero_count}, "
-                f"wraps: {wraps}",
-            )
+        logging.debug(
+            f"Dial moved {direction}{steps}, "
+            f"current location: {self.current_location}, "
+            f"zero count: {self.zero_count}, "
+            f"wraps: {wraps}",
+        )
         return self.current_location
 
     def solve(self, df: pd.DataFrame) -> int:
@@ -66,7 +65,7 @@ class SafeCracker:
         Returns:
             int: The number of times the dial lands on zero.
         """
-        logging.warning(f"Solving the safe cracking puzzle for part {self.part}...")
+        logging.info(f"Solving the safe cracking puzzle for part {self.part}...")
         for _, row in df.iterrows():
             direction, steps = str(row["input"])[0], int(str(row["input"])[1:])
             self._move_dial(direction, steps)
@@ -93,15 +92,13 @@ def run(
     input_filepath: str = f"{ASSETS_LOCATION}/{Path(__file__).stem}_input.txt",
     part: int = 1,
 ):
-    logging.warning(f"Running Day 1, Part {part}...")
     logging.info("Starting...")
     logging.info("Ingesting input file...")
     df = ingest_input_file(input_filepath)
-    logging.info(f"Input file ingested with {len(df)} rows.")
+    logging.info(f"Input file ingested from {input_filepath} with {len(df)} rows.")
     logging.info("First 5 rows of the input data:")
     logging.info(df.head(5))
     safe_cracker = SafeCracker(part=part)
-    logging.warning(f"SafeCracker initialized with part {safe_cracker.part}.")
     zero_count = safe_cracker.solve(df)
     logging.info(f"The dial landed on zero {zero_count} times.")
     return zero_count
