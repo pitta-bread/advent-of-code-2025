@@ -1,7 +1,32 @@
 [project]
 name = "advent-of-code-2025"
 version = "0.1.0"
-description = "Add your description here"
+description = "Advent of Code solutions for the year 2025."
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "pandas>=2.3.3",
+    "pytest>=9.0.2",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+solve = "advent_of_code_2025.main:app"
+
+[tool.ruff.lint]
+extend-select = ["E501"]
+
+[tool.ruff.format]
+line-ending = "auto"
+
+[tool.pytest.ini_options]
+log_cli = true            # Show logs in the console during execution
+log_cli_level = "INFO"    # Minimum level to show
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+]
